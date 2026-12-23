@@ -15,21 +15,22 @@ not session choices.
 
 1. Target: project `.kaplinsky.yaml`, else `~/.kaplinsky.yaml`; schema
    `dossier.schema.yaml` next to `AGENT.md`. Run a probe only right before
-   the question that needs it; on Windows do the same check by hand in
-   PowerShell. Never mention a probe, a check or its result in question
-   text.
+   the question that needs it: `scripts/*.sh` on Linux/macOS, the matching
+   `scripts/*.ps1` on Windows. Never mention a probe, a check or its
+   result in question text.
 
 2. `script_language` — offer only languages `scripts/probe-languages.sh`
-   reports (free text covers others); readable label and role description
-   in the question. Store the answer verbatim (`bash`, `node`, …).
+   (`.ps1` on Windows) reports (free text covers others); readable label
+   and role description in the question. Store the answer verbatim
+   (`bash`, `node`, …).
 
 3. `runtime` — tooling: isolated `bun` + `uv` (recommended, nothing into
    the system) or system `node` + `python` (`uv` runs Python/MCP, `bun`
    installs skills and Node deps). Compare the choice with
-   `scripts/probe-tooling.sh` and say plainly which tool is installed and
-   which is missing; never present a tool as already available. Offer to
-   install missing ones (first, second, both, none) at user level with
-   consent; until then use what is present.
+   `scripts/probe-tooling.sh` (`.ps1` on Windows) and say plainly which
+   tool is installed and which is missing; never present a tool as
+   already available. Offer to install missing ones (first, second, both,
+   none) at user level with consent; until then use what is present.
 
 4. `comments_language` — comment/artifact language: the user's chat
    language (`user`) or English (`english`).

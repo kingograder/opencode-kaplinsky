@@ -27,6 +27,12 @@
 curl -fsSL https://raw.githubusercontent.com/kingograder/opencode-kaplinsky/main/install.sh | bash
 ```
 
+Windows (PowerShell 5.1+):
+
+```powershell
+irm https://raw.githubusercontent.com/kingograder/opencode-kaplinsky/main/install.ps1 | iex
+```
+
 Then pick the `kaplinsky` agent in OpenCode, or make it the default:
 
 ```jsonc
@@ -67,20 +73,24 @@ the task.
 ## Requirements
 
 - [OpenCode](https://opencode.ai) V2
-- `bash`
+- `bash` (Linux/macOS) or PowerShell 5.1+ (Windows)
 - `git` — for installs from the one-line command
-- `curl` — for the one-line install command itself
+- `curl` (Linux/macOS) or `irm` (Windows) — for the one-line install
+  command itself
 - [uv](https://docs.astral.sh/uv/) — recommended for Python and YAML
   workflows; the agent checks it is installed before relying on it
 
 ## Installation
 
-The one-liner above runs `install.sh`: when piped, the script clones the
-repository into a temporary directory and removes it on exit. It copies the
-agent and its dossier schema to `~/.config/opencode/agents/kaplinsky/` and
-its skills to `~/.config/opencode/skills/`. Existing files are overwritten.
+The one-liner above runs `install.sh` on Linux/macOS or `install.ps1` on
+Windows: when piped, the script clones the repository into a temporary
+directory and removes it on exit. It copies the agent and its dossier
+schema to `~/.config/opencode/agents/kaplinsky/` and its skills to
+`~/.config/opencode/skills/`. Existing files are overwritten. Skill
+scripts ship in both forms: `scripts/*.sh` for bash and `scripts/*.ps1`
+for PowerShell.
 
-Options go after `-s --`:
+Options for `install.sh` go after `-s --`:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/kingograder/opencode-kaplinsky/main/install.sh | bash -s -- --config-dir DIR
@@ -95,6 +105,16 @@ Or from a clone:
 git clone https://github.com/kingograder/opencode-kaplinsky.git
 cd opencode-kaplinsky
 ./install.sh
+```
+
+On Windows from a clone (pass `-ConfigDir DIR` for another config
+directory; `-ExecutionPolicy Bypass` is needed when script execution is
+disabled):
+
+```powershell
+git clone https://github.com/kingograder/opencode-kaplinsky.git
+cd opencode-kaplinsky
+powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
 ## Dossier
@@ -133,7 +153,8 @@ The full layout lives in
 | `agents/kaplinsky/AGENT.md` | Agent prompt: role, communication and work principles |
 | `agents/kaplinsky/dossier.schema.yaml` | Canonical layout of the dossier (`.kaplinsky.yaml`) |
 | `skills/kaplinsky-*/` | Agent rules and catalogs; each `SKILL.md` gives its purpose in frontmatter and may ship `scripts/` |
-| `install.sh` | Installs the agent into OpenCode |
+| `install.sh` | Installs the agent into OpenCode (Linux/macOS) |
+| `install.ps1` | Installs the agent into OpenCode (Windows) |
 
 </details>
 

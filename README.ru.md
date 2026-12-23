@@ -27,6 +27,12 @@
 curl -fsSL https://raw.githubusercontent.com/kingograder/opencode-kaplinsky/main/install.sh | bash
 ```
 
+Windows (PowerShell 5.1+):
+
+```powershell
+irm https://raw.githubusercontent.com/kingograder/opencode-kaplinsky/main/install.ps1 | iex
+```
+
 Затем выберите агента `kaplinsky` в OpenCode или сделайте его агентом по умолчанию:
 
 ```jsonc
@@ -68,27 +74,30 @@ Kaplinsky работает как внимательный и аккуратны
 ## Требования
 
 - [OpenCode](https://opencode.ai) V2
-- `bash`
+- `bash` (Linux/macOS) или PowerShell 5.1+ (Windows)
 - `git` — для установки однострочником
-- `curl` — для самого однострочника
+- `curl` (Linux/macOS) или `irm` (Windows) — для самого однострочника
 - [uv](https://docs.astral.sh/uv/) — рекомендуется для Python и YAML;
   агент проверяет, установлен ли он, прежде чем на него полагаться
 
 ## Установка
 
-Однострочник выше запускает `install.sh`: при подаче через pipe скрипт
-клонирует репозиторий во временную директорию и удаляет её при выходе. Он
-копирует агента и схему досье в `~/.config/opencode/agents/kaplinsky/`, а
-скиллы — в `~/.config/opencode/skills/`. Существующие файлы перезаписываются.
+Однострочник выше запускает `install.sh` на Linux/macOS или `install.ps1`
+на Windows: при подаче через pipe скрипт клонирует репозиторий во
+временную директорию и удаляет её при выходе. Он копирует агента и схему
+досье в `~/.config/opencode/agents/kaplinsky/`, а скиллы — в
+`~/.config/opencode/skills/`. Существующие файлы перезаписываются. Скрипты
+скиллов поставляются в двух вариантах: `scripts/*.sh` для bash и
+`scripts/*.ps1` для PowerShell.
 
-Опции идут после `-s --`:
+Опции `install.sh` идут после `-s --`:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/kingograder/opencode-kaplinsky/main/install.sh | bash -s -- --config-dir DIR
 ```
 
-- `--config-dir DIR` — установить в другую директорию конфигурации OpenCode
-  (по умолчанию `${XDG_CONFIG_HOME:-$HOME/.config}/opencode`).
+- `--config-dir DIR` — установить в другую директорию конфигурации
+  OpenCode (по умолчанию `${XDG_CONFIG_HOME:-$HOME/.config}/opencode`).
 
 Или из клона:
 
@@ -96,6 +105,15 @@ curl -fsSL https://raw.githubusercontent.com/kingograder/opencode-kaplinsky/main
 git clone https://github.com/kingograder/opencode-kaplinsky.git
 cd opencode-kaplinsky
 ./install.sh
+```
+
+В Windows из клона (для другой директории — `-ConfigDir DIR`;
+`-ExecutionPolicy Bypass` нужен, если выполнение скриптов запрещено):
+
+```powershell
+git clone https://github.com/kingograder/opencode-kaplinsky.git
+cd opencode-kaplinsky
+powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
 ## Досье
@@ -134,7 +152,8 @@ mistakes: # записанные ошибки и как делать прави�
 | `agents/kaplinsky/AGENT.md` | Промпт агента: роль, принципы общения и работы |
 | `agents/kaplinsky/dossier.schema.yaml` | Каноническая раскладка досье (`.kaplinsky.yaml`) |
 | `skills/kaplinsky-*/` | Правила и каталоги агента; назначение указано во frontmatter каждого `SKILL.md`, рядом может быть `scripts/` |
-| `install.sh` | Устанавливает агента в OpenCode |
+| `install.sh` | Устанавливает агента в OpenCode (Linux/macOS) |
+| `install.ps1` | Устанавливает агента в OpenCode (Windows) |
 
 </details>
 

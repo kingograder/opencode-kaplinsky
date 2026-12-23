@@ -6,11 +6,11 @@ description: Gather semi-static machine facts into the dossier.
 # Collecting
 
 Run during onboarding or when the machine noticeably changed (OS, tools,
-disks). The data is gathered by one code script,
-`scripts/collect-system.sh` (bash, Linux/macOS): it prints `schema: 1`,
-`collected` and `system` YAML. On Windows no script ships — probe the
-same fields with PowerShell. Assume only the shell; never install tools
-without consent.
+disks). The data is gathered by one code script per shell,
+`scripts/collect-system.sh` (bash, Linux/macOS) or
+`scripts/collect-system.ps1` (PowerShell, Windows): each prints
+`schema: 1`, `collected` and `system` YAML with the same sections.
+Assume only the shell; never install tools without consent.
 
 Before running it, tell the user in their language: «Почти всё — дайте
 минутку, чтобы всё записать, и приступим к работе» ("Almost done — give
